@@ -38,18 +38,22 @@ To change a phone number or add a service, edit the data files and rebuild. Ever
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds, checks and deploys to **GitHub Pages** on every push to `main`.
+The site is hosted on the company cPanel server (`public_html` of ecoglass.ae). DNS is on Cloudflare and points there.
 
-One-time setup (needs the owner):
-1. Repo **Settings → Pages → Source: GitHub Actions**.
-2. Settings → Pages → Custom domain: `ecoglass.ae`, then tick **Enforce HTTPS**.
-3. DNS at the domain registrar:
-   - `A` records for `ecoglass.ae` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` for `www` → `mansoormeraj07.github.io`
-4. Add the site to Google Search Console and submit `https://ecoglass.ae/sitemap.xml`.
+1. Every push to `main` runs `.github/workflows/publish-cpanel.yml`: build, check, then push the finished files to the `deploy` branch.
+2. A cPanel cron job runs `ops/cpanel-pull.sh` (saved on the server as `~/bin/ecoglass-pull.sh`) every 5 minutes. It pulls the `deploy` branch and syncs it into `public_html` (keeping `.well-known` and `cgi-bin`).
+
+So a merged change is live within about 5 minutes. No FTP password is stored anywhere.
+
+The cron command (cPanel → Cron Jobs):
+
+```
+*/5 * * * * /bin/bash $HOME/bin/ecoglass-pull.sh >> $HOME/ecoglass-deploy.log 2>&1
+```
 
 ## Maintenance
 
 - `ci.yml`: builds and checks every pull request.
+- `publish-cpanel.yml`: publishes every change on `main` (see Deployment).
 - `maintenance.yml`: every Monday 06:00 Dubai time it rebuilds, runs the checks, tests the live site and outside links, and opens an issue if something is broken.
 - Dependabot keeps the GitHub Actions versions up to date monthly.
