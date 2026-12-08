@@ -1,0 +1,55 @@
+# Weekly health check for ecoglass.ae (Mondays 06:00 Dubai time).
+# Rebuilds the site, runs the SEO/link checks, checks the live site and outside links,
+# checks the company phone numbers still match the sister sites,
+# and opens a GitHub issue if anything is wrong.
+name: Weekly maintenance
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm run build
+      - id: check
+        run: |
+          set +e
+          {
+            echo '## Site build check'
+            npm run --silent check 2>&1; echo "exit: $?"
+            echo
+            echo '## Live and outside links'
+            for u in https://ecoglass.ae/ https://ecoglass.ae/sitemap.xml https://ecoglass.ae/robots.txt \
+                     https://ecopergola.ae/ https://www.ecosmartline.com/ https://wa.me/971553399107; do
+              code=$(curl -s -o /dev/null -L -m 30 -w '%{http_code}' "$u")
+              echo "$code $u"
+            done
+            echo
+            echo '## Contact details still match the sister sites'
+            ep=$(curl -sL -m 30 https://ecopergola.ae/contact)
+            es=$(curl -sL -m 30 https://www.ecosmartline.com/)
+            for pair in "ecopergola.ae|2543457|$ep" "ecopergola.ae|3399107|$ep" "ecosmartline.com|3399107|$es"; do
+              site="${pair%%|*}"; rest="${pair#*|}"; num="${rest%%|*}"; html="${rest#*|}"
+              if echo "$html" | tr -cd '0-9' | grep -q "$num"; then echo "ok $site has ...$num"; else echo "CHANGED $site no longer shows ...$num (update src/data/site.mjs?)"; fi
+            done
+          } > report.md
+          cat report.md
+          if grep -qE '^exit: [1-9]|^(000|4[0-9][0-9]|5[0-9][0-9]) |^CHANGED ' report.md; then echo "failed=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.check.outputs.failed == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = require('fs').readFileSync('report.md', 'utf8');
+            const title = 'Weekly maintenance: problems found';
+            const open = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', per_page: 100 });
+            const existing = open.data.find((i) => i.title === title);
+            if (existing) await github.rest.issues.createComment({ ...context.repo, issue_number: existing.number, body });
+            else await github.rest.issues.create({ ...context.repo, title, body });
