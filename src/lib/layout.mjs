@@ -28,7 +28,8 @@ function header(path) {
       return `<a href="${href}"${active ? ' aria-current="page"' : ''}>${label}</a>`;
     })
     .join('');
-  return `<header class="site-header" data-header>
+  return `<div class="topbar"><div class="wrap topbar-inner"><span>Eco Glass is the glass division of <strong>${site.parent.name}</strong></span><a href="${site.parent.url}" target="_blank" rel="noopener">Visit main website ${site.parent.url.replace('https://', '')} ${icons.arrow}</a></div></div>
+<header class="site-header" data-header>
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${site.name} home">${logo}<span>Eco<em>Glass</em></span></a>
     <nav class="main-nav" id="main-nav" aria-label="Main">${links}
@@ -42,7 +43,7 @@ function header(path) {
 function footer() {
   const year = new Date().getFullYear();
   const svc = services.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.title)}</a></li>`).join('');
-  const sisters = site.sisters
+  const sisters = [{ ...site.parent, name: `${site.parent.name} (main website)` }, ...site.sisters]
     .map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a><small>${s.note}</small></li>`)
     .join('');
   return `<footer class="site-footer">
@@ -67,7 +68,7 @@ function footer() {
       </ul>
     </div>
     <div>
-      <h2 class="footer-h">Sister brands</h2>
+      <h2 class="footer-h">Our group</h2>
       <ul class="footer-list sister-list">${sisters}</ul>
     </div>
   </div>
@@ -110,7 +111,7 @@ export function organizationSchema() {
     ],
     areaServed: site.emirates.map((e) => ({ '@type': 'AdministrativeArea', name: e })),
     hasMap: site.mapUrl,
-    sameAs: site.sisters.map((s) => s.url),
+    parentOrganization: { '@type': 'Organization', name: site.parent.name, legalName: site.legalName, url: site.parent.url },
     contactPoint: [
       { '@type': 'ContactPoint', telephone: site.phone, contactType: 'customer service', email: site.email, areaServed: 'AE' },
       { '@type': 'ContactPoint', telephone: site.whatsapp, contactType: 'sales', areaServed: 'AE', description: 'WhatsApp' },

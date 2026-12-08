@@ -232,8 +232,8 @@ function servicesIndex() {
 </section>
 <section class="section section-mist">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Also from our group</p><h2 class="display">Pergolas, cladding & <em>metal works.</em></h2>
-    <p class="section-intro">For aluminium pergolas, cladding, louvers and architectural metal works, visit our sister brand <a href="https://ecopergola.ae" target="_blank" rel="noopener">Eco Pergola</a>.</p></div>
+    <div class="section-head"><p class="eyebrow">Our main website</p><h2 class="display">Pergolas, cladding & <em>metal works.</em></h2>
+    <p class="section-intro">For aluminium pergolas, cladding, louvers and architectural metal works, visit our main website <a href="https://ecopergola.ae" target="_blank" rel="noopener">Eco Pergola (ecopergola.ae)</a>.</p></div>
   </div>
 </section>
 ${ctaBand()}`;
@@ -352,7 +352,7 @@ function about() {
 <section class="page-hero">
   <div class="wrap">
     ${breadcrumbs([['Home', '/'], ['About', '/about/']])}
-    <p class="eyebrow">About Eco Glass</p>
+    <p class="eyebrow">About Eco Glass · part of <a href="https://ecopergola.ae" target="_blank" rel="noopener">Eco Pergola</a></p>
     <h1 class="display">Built in Al Quoz. <em>Installed across the UAE.</em></h1>
     <p class="lead">Eco Glass is part of ${site.legalName}, a Dubai company with more than ten years in UAE construction and over a hundred clients, from villa owners to developers and fit-out contractors.</p>
   </div>
@@ -390,9 +390,9 @@ function about() {
 
 <section class="section section-mist">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Our group</p><h2 class="display">Sister <em>brands</em></h2></div>
+    <div class="section-head"><p class="eyebrow">Our group</p><h2 class="display">Part of <em>Eco Pergola</em></h2><p class="section-intro">Eco Glass is the glass division of Eco Pergola. For the full company, all services and projects, visit the main website.</p></div>
     <ul class="sister-cards" role="list">
-      ${site.sisters.map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener"><h3>${s.name}</h3><p>${s.note}</p><span class="pane-more">Visit site ${icons.arrow}</span></a></li>`).join('')}
+      ${[{ ...site.parent, name: 'Eco Pergola · main website' }, ...site.sisters].map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener"><h3>${s.name}</h3><p>${s.note}</p><span class="pane-more">Visit site ${icons.arrow}</span></a></li>`).join('')}
     </ul>
   </div>
 </section>
