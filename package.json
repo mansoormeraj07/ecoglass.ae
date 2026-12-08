@@ -1,0 +1,12 @@
+{
+  "name": "ecoglass.ae",
+  "private": true,
+  "description": "Website for Eco Glass (ecoglass.ae), Dubai",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
