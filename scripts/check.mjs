@@ -6,6 +6,8 @@ import { join } from 'node:path';
 
 const root = 'dist';
 const allowedPhones = ['+971 4 254 3457', '+97142543457', '+971 55 339 9107', '971553399107'];
+// Developer credit number: only allowed inside the footer credit, never as a company contact.
+const devPhones = ['+971 58 902 1050', '+971589021050'];
 const errors = [];
 
 async function walk(dir) {
@@ -35,7 +37,11 @@ for (const f of files) {
     if (href.endsWith('/')) target = join(target, 'index.html');
     if (!(await exists(target))) errors.push(`${f}: broken link ${href}`);
   }
-  for (const [m] of html.matchAll(/\+?971[\s\d]{7,14}\d/g)) {
+  const credit = (html.match(/<p class="dev-credit">[\s\S]*?<\/p>/) || [''])[0];
+  const devCount = devPhones.reduce((n, d) => n + html.split(d).length - 1, 0);
+  const devInCredit = devPhones.reduce((n, d) => n + credit.split(d).length - 1, 0);
+  if (devCount !== devInCredit) errors.push(`${f}: developer phone used outside the footer credit`);
+  for (const [m] of html.replace(credit, '').matchAll(/\+?971[\s\d]{7,14}\d/g)) {
     if (!allowedPhones.includes(m.trim())) errors.push(`${f}: unverified phone number "${m}"`);
   }
 }

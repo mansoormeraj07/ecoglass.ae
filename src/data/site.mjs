@@ -46,6 +46,8 @@ export const site = {
     'Al Barsha', 'Business Bay', 'Dubai Marina', 'Downtown Dubai', 'Jumeirah Golf Estates',
     'Tilal Al Ghaf', 'Mudon', 'DAMAC Hills', 'Al Furjan', 'The Springs & Meadows', 'Jumeirah Village',
   ],
+  // Website developer credit (owner confirmed). This is NOT a company contact number.
+  developer: { name: 'Heptix Technologies', url: 'https://heptix.ae/', phone: '+971 58 902 1050', phoneHref: '+971589021050' },
   sisters: [
     { name: 'Eco Pergola', url: 'https://ecopergola.ae', note: 'Aluminium pergolas, cladding and metal works' },
     { name: 'Eco Smart Line', url: 'https://www.ecosmartline.com', note: 'Aluminium & glass systems' },

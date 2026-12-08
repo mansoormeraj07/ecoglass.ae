@@ -73,7 +73,7 @@ function footer() {
   </div>
   <div class="wrap footer-base">
     <p>© ${year} ${site.name} · ${site.legalName}</p>
-    <p><a href="/sitemap.xml">Sitemap</a></p>
+    <p class="dev-credit">Developed by <a href="${site.developer.url}" target="_blank" rel="noopener">${site.developer.name}</a> · <a href="tel:${site.developer.phoneHref}">${site.developer.phone}</a> · <a href="/sitemap.xml">Sitemap</a></p>
   </div>
 </footer>
 <a class="wa-float" href="${waLink()}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icons.whatsapp}</a>`;
