@@ -114,7 +114,7 @@ export const services = [
       ['Glass roof or solid roof', 'Choose full daylight or a shaded roof.'],
       ['Opening walls', 'Sliding or bifold glass walls that open up to the garden.'],
       ['Made to measure', 'Designed around your villa, terrace or roof.'],
-      ['Pairs with pergolas', 'Works with aluminium pergolas from our sister brand Eco Pergola.'],
+      ['Pairs with pergolas', 'Works with aluminium pergolas from Eco Pergola, our main company.'],
     ],
     uses: ['Garden rooms', 'Terraces', 'Roof decks', 'Majlis extensions'],
     faqs: [

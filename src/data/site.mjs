@@ -48,8 +48,9 @@ export const site = {
   ],
   // Website developer credit (owner confirmed). This is NOT a company contact number.
   developer: { name: 'Heptix Technologies', url: 'https://heptix.ae/', phone: '+971 58 902 1050', phoneHref: '+971589021050' },
+  // ecopergola.ae is the company's MAIN website. Eco Glass is a sub-site / glass division of it.
+  parent: { name: 'Eco Pergola', url: 'https://ecopergola.ae', note: 'Main website of Eco Pergola Technical Services LLC' },
   sisters: [
-    { name: 'Eco Pergola', url: 'https://ecopergola.ae', note: 'Aluminium pergolas, cladding and metal works' },
     { name: 'Eco Smart Line', url: 'https://www.ecosmartline.com', note: 'Aluminium & glass systems' },
   ],
 };
