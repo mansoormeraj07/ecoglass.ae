@@ -1,5 +1,6 @@
 # Weekly health check for ecoglass.ae (Mondays 06:00 Dubai time).
 # Rebuilds the site, runs the SEO/link checks, checks the live site and outside links,
+# checks the company phone numbers still match the sister sites,
 # and opens a GitHub issue if anything is wrong.
 name: Weekly maintenance
 on:
@@ -31,9 +32,17 @@ jobs:
               code=$(curl -s -o /dev/null -L -m 30 -w '%{http_code}' "$u")
               echo "$code $u"
             done
+            echo
+            echo '## Contact details still match the sister sites'
+            ep=$(curl -sL -m 30 https://ecopergola.ae/contact)
+            es=$(curl -sL -m 30 https://www.ecosmartline.com/)
+            for pair in "ecopergola.ae|2543457|$ep" "ecopergola.ae|3399107|$ep" "ecosmartline.com|3399107|$es"; do
+              site="${pair%%|*}"; rest="${pair#*|}"; num="${rest%%|*}"; html="${rest#*|}"
+              if echo "$html" | tr -cd '0-9' | grep -q "$num"; then echo "ok $site has ...$num"; else echo "CHANGED $site no longer shows ...$num (update src/data/site.mjs?)"; fi
+            done
           } > report.md
           cat report.md
-          if grep -qE '^exit: [1-9]|^(000|4[0-9][0-9]|5[0-9][0-9]) ' report.md; then echo "failed=true" >> "$GITHUB_OUTPUT"; fi
+          if grep -qE '^exit: [1-9]|^(000|4[0-9][0-9]|5[0-9][0-9]) |^CHANGED ' report.md; then echo "failed=true" >> "$GITHUB_OUTPUT"; fi
       - if: steps.check.outputs.failed == 'true'
         uses: actions/github-script@v7
         with:
