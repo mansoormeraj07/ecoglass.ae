@@ -1,0 +1,46 @@
+# Weekly health check for ecoglass.ae (Mondays 06:00 Dubai time).
+# Rebuilds the site, runs the SEO/link checks, checks the live site and outside links,
+# and opens a GitHub issue if anything is wrong.
+name: Weekly maintenance
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm run build
+      - id: check
+        run: |
+          set +e
+          {
+            echo '## Site build check'
+            npm run --silent check 2>&1; echo "exit: $?"
+            echo
+            echo '## Live and outside links'
+            for u in https://ecoglass.ae/ https://ecoglass.ae/sitemap.xml https://ecoglass.ae/robots.txt \
+                     https://ecopergola.ae/ https://www.ecosmartline.com/ https://wa.me/971553399107; do
+              code=$(curl -s -o /dev/null -L -m 30 -w '%{http_code}' "$u")
+              echo "$code $u"
+            done
+          } > report.md
+          cat report.md
+          if grep -qE '^exit: [1-9]|^(000|4[0-9][0-9]|5[0-9][0-9]) ' report.md; then echo "failed=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.check.outputs.failed == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = require('fs').readFileSync('report.md', 'utf8');
+            const title = 'Weekly maintenance: problems found';
+            const open = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', per_page: 100 });
+            const existing = open.data.find((i) => i.title === title);
+            if (existing) await github.rest.issues.createComment({ ...context.repo, issue_number: existing.number, body });
+            else await github.rest.issues.create({ ...context.repo, title, body });
