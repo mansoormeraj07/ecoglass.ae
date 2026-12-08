@@ -22,7 +22,7 @@ async function walk(dir) {
 const exists = async (p) => { try { await stat(p); return true; } catch { return false; } };
 
 const files = await walk(root);
-for (const f of files) {
+for (const f of files.filter((p) => !/google[0-9a-f]+\.html$/.test(p))) {
   const html = await readFile(f, 'utf8');
   const is404 = f.endsWith('404.html');
   const need = [/<title>[^<]{10,70}<\/title>/, /<meta name="description" content="[^"]{50,175}">/, /<link rel="canonical"/, /<html lang=/];
