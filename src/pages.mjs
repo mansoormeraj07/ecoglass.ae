@@ -233,7 +233,7 @@ function servicesIndex() {
 <section class="section section-mist">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">Our main website</p><h2 class="display">Pergolas, cladding & <em>metal works.</em></h2>
-    <p class="section-intro">For aluminium pergolas, cladding, louvers and architectural metal works, visit our main website <a href="https://ecopergola.ae" target="_blank" rel="noopener">Eco Pergola (ecopergola.ae)</a>.</p></div>
+    <p class="section-intro">Eco Glass is the glass division of Eco Pergola. For outdoor shade and metal works, visit our main website <a href="${site.parent.url}">Eco Pergola (ecopergola.ae)</a>: <a href="${site.parent.url}/services/pergola-dubai">aluminium pergolas in Dubai</a>, <a href="${site.parent.url}/services/louvered-pergola-dubai">louvered pergolas</a>, <a href="${site.parent.url}/services/motorized-pergola-dubai">motorized pergolas</a>, <a href="${site.parent.url}/services/car-parking-pergola-dubai">car parking shades</a>, <a href="${site.parent.url}/services/cladding-dubai">aluminium cladding</a>, <a href="${site.parent.url}/services/louvers-dubai">louvers</a> and <a href="${site.parent.url}/services/architectural-metal-works-dubai">architectural metal works</a>. Planning a pergola? Read their <a href="${site.parent.url}/guides/pergola-cost-dubai">pergola cost guide for Dubai</a>.</p></div>
   </div>
 </section>
 ${ctaBand()}`;
@@ -307,6 +307,16 @@ function servicePage(s, i) {
     ${faqList(faqs)}
   </div>
 </section>
+
+${s.main?.length ? `<section class="section section-tight">
+  <div class="wrap">
+    <p class="eyebrow">On our main website</p>
+    <h2 class="display h-sm">More from Eco Pergola</h2>
+    <p class="section-intro">Eco Glass is the glass division of Eco Pergola Technical Services LLC. See ${s.main
+      .map(([url, text]) => `<a href="${url}">${esc(text)}</a>`)
+      .join(' and ')} on <a href="${site.parent.url}">ecopergola.ae</a>.</p>
+  </div>
+</section>` : ''}
 
 <section class="section section-mist">
   <div class="wrap">

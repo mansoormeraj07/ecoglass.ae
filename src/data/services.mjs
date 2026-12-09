@@ -1,6 +1,8 @@
 // Services offered under the Eco Glass name.
 // Scope is taken from the services listed on ecopergola.ae and ecosmartline.com.
 // `icon` is the name of an inline SVG in src/lib/icons.mjs.
+// `main` lists matching pages on the MAIN website ecopergola.ae as [url, descriptive anchor text].
+// They are rendered as a contextual "On our main website" block on each service page.
 
 export const services = [
   {
@@ -9,6 +11,7 @@ export const services = [
     short: 'Stick and unitised curtain walls with solar control glass for offices, showrooms and commercial buildings.',
     icon: 'facade',
     keyword: 'Curtain wall company in Dubai',
+    main: [['https://ecopergola.ae/services/curtain-walls-dubai', 'curtain wall projects by Eco Pergola in Dubai']],
     intro:
       'A curtain wall is the face of a building. We engineer aluminium and glass facades that keep the heat out, let the light in and give offices, showrooms and commercial buildings a clean, continuous skin.',
     features: [
@@ -29,6 +32,7 @@ export const services = [
     short: 'Framed, slim-frame and frameless partitions that divide space without blocking light.',
     icon: 'partition',
     keyword: 'Glass partitions in Dubai',
+    main: [['https://ecopergola.ae/services/glass-partition-dubai', 'glass partition installation in Dubai'], ['https://ecopergola.ae/guides/office-glass-partitions-dubai', 'guide to office glass partitions in Dubai']],
     intro:
       'Glass partitions split a floor into rooms while keeping it open and bright. We build them for offices, clinics, retail and homes, from fully frameless runs to slim-frame systems with doors.',
     features: [
@@ -49,6 +53,7 @@ export const services = [
     short: 'Glass and stainless steel handrails for stairs, balconies, terraces and mezzanines.',
     icon: 'balustrade',
     keyword: 'Glass balustrades in Dubai',
+    main: [['https://ecopergola.ae/services/glass-handrail-dubai', 'glass handrails by Eco Pergola']],
     intro:
       'A glass balustrade keeps people safe without spoiling the view. We design and install glass and stainless steel handrails for staircases, balconies, terraces and mezzanines.',
     features: [
@@ -69,6 +74,7 @@ export const services = [
     short: 'Frameless, corner and walk-in shower glass in clear, tinted or frosted finishes.',
     icon: 'shower',
     keyword: 'Glass shower enclosures in Dubai',
+    main: [['https://ecopergola.ae/services/shower-enclosure-dubai', 'frameless shower enclosures in Dubai'], ['https://ecopergola.ae/guides/shower-enclosure-buying-guide-dubai', 'shower enclosure buying guide for Dubai']],
     intro:
       'Shower glass is measured to your bathroom, not to a catalogue. We supply and install frameless and semi-framed enclosures that make a bathroom feel larger and cleaner.',
     features: [
@@ -89,6 +95,7 @@ export const services = [
     short: 'Fixed and walk-on skylights, domes and glass roofs with aluminium framing for lobbies, atriums and homes.',
     icon: 'skylight',
     keyword: 'Skylights in Dubai',
+    main: [['https://ecopergola.ae/services/skylight-dubai', 'skylights and domes by Eco Pergola'], ['https://ecopergola.ae/services/glass-roof-pergola-dubai', 'glass roof pergolas']],
     intro:
       'Daylight from above changes a room. We build glass skylights, domes and glass roofs with aluminium framing, for villa stairwells, lobbies and atriums.',
     features: [
@@ -108,6 +115,7 @@ export const services = [
     short: 'Glass rooms and enclosed outdoor spaces that you can use all year.',
     icon: 'room',
     keyword: 'Glass rooms in Dubai',
+    main: [['https://ecopergola.ae/services/glass-roof-pergola-dubai', 'glass roof pergolas by Eco Pergola'], ['https://ecopergola.ae/services/louvered-pergola-dubai', 'louvered pergolas for terraces']],
     intro:
       'A glass room turns a terrace or garden corner into a usable space. We combine aluminium framing, glass roofs and sliding or folding glass walls to suit the way you want to use it.',
     features: [
@@ -127,6 +135,7 @@ export const services = [
     short: 'Minimalist sliding doors, bifold doors and pivot entrance doors in aluminium and glass.',
     icon: 'door',
     keyword: 'Sliding and bifold doors in Dubai',
+    main: [['https://ecopergola.ae/services/aluminium-doors-windows-dubai', 'aluminium doors and windows by Eco Pergola']],
     intro:
       'Large glass doors connect inside and outside. We supply and install minimalist sliding doors, bifold doors and pivot entrance doors on tested aluminium systems.',
     features: [
@@ -146,6 +155,7 @@ export const services = [
     short: 'Made-to-measure sliding, hinged, casement and guillotine windows.',
     icon: 'window',
     keyword: 'Aluminium windows in Dubai',
+    main: [['https://ecopergola.ae/services/aluminium-doors-windows-dubai', 'aluminium windows and doors in Dubai']],
     intro:
       'Good windows keep heat and dust out and open easily for years. We make aluminium windows to measure, including vertical sliding guillotine windows.',
     features: [
@@ -165,6 +175,7 @@ export const services = [
     short: 'Glass canopies over entrances, walkways and terraces.',
     icon: 'canopy',
     keyword: 'Glass canopies in Dubai',
+    main: [['https://ecopergola.ae/services/glass-roof-pergola-dubai', 'glass roof pergolas by Eco Pergola'], ['https://ecopergola.ae/services/architectural-metal-works-dubai', 'architectural metal works']],
     intro:
       'A glass canopy gives shelter over a door or walkway without darkening it. We design canopies with glass and metal support to suit the building.',
     features: [
@@ -184,6 +195,7 @@ export const services = [
     short: 'Point-fixed glass walls held by stainless steel spider fittings.',
     icon: 'spider',
     keyword: 'Spider glazing in Dubai',
+    main: [['https://ecopergola.ae/services/curtain-walls-dubai', 'curtain walls and facades by Eco Pergola'], ['https://ecopergola.ae/projects', 'Eco Pergola project portfolio']],
     intro:
       'Spider glazing holds glass panels at their corners, so a wall reads as one clear surface. It suits lobbies, showroom fronts and double-height spaces.',
     features: [
