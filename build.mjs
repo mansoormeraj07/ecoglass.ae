@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { execSync } from 'node:child_process';
 import { allPages } from './src/pages.mjs';
 import { site } from './src/data/site.mjs';
+import { services } from './src/data/services.mjs';
 
 const out = 'dist';
 // lastmod = date of the last commit, so it only changes when the site really changes.
@@ -30,7 +31,43 @@ ${urls.map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${today}</lastmod><
 </urlset>
 `;
 await writeFile(join(out, 'sitemap.xml'), sitemap);
-await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+// Search engines and AI search/assistant crawlers are all welcome.
+const bots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'DuckDuckBot'];
+await writeFile(
+  join(out, 'robots.txt'),
+  `${bots.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n')}\nUser-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`
+);
+
+// llms.txt: a plain summary for AI assistants (https://llmstxt.org)
+const llms = `# ${site.name} (${site.domain})
+
+> ${site.description} ${site.name} is the glass division of ${site.parent.name} (${site.parent.url}), the main website of ${site.legalName}, Al Quoz, Dubai.
+
+## Company facts
+- Legal name: ${site.legalName}
+- Main website: ${site.parent.url}
+- Address: ${site.address.street}, Dubai, ${site.address.countryName}. P.O. Box ${site.address.poBox}
+- Phone: ${site.phone}
+- WhatsApp: ${site.whatsapp}
+- Email: ${site.email}
+- Hours: ${site.hours.days}, ${site.hours.label}
+- Certifications: ${site.iso.map((i) => `${i.code} (${i.title})`).join(', ')}, issued by ${site.isoIssuer}
+- Experience: 10+ years in UAE construction, 100+ clients (villa owners, developers, fit-out contractors)
+- Way of working: free site visit and measurement, written quotation, in-house shop drawings, fabrication in the Al Quoz workshop, installation by the company's own crew
+- Aluminium systems installed: ${site.systems.join(', ')}
+- Areas served: ${site.emirates.join(', ')}
+
+## Services
+${services.map((s) => `- [${s.title}](${site.url}/services/${s.slug}/): ${s.short}`).join('\n')}
+
+## Pages
+- [Home](${site.url}/)
+- [All services](${site.url}/services/)
+- [About](${site.url}/about/)
+- [Contact and free site visit](${site.url}/contact/)
+- [Main website: Eco Pergola](${site.parent.url})
+`;
+await writeFile(join(out, 'llms.txt'), llms);
 await writeFile(join(out, 'CNAME'), `${site.domain}\n`);
 await writeFile(join(out, '.nojekyll'), '');
 
