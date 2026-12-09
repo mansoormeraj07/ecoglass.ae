@@ -166,6 +166,7 @@ export function page({ path, title, description, body, schema = [], bodyClass = 
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="msvalidate.01" content="2725906AF4D955A384011A9A158DD5C8">
 <meta name="geo.region" content="AE-DU">
 <meta name="geo.placename" content="Dubai">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
