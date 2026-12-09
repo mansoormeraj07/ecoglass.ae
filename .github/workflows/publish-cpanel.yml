@@ -30,3 +30,12 @@ jobs:
           git add -A
           git commit -q -m "Publish ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" deploy
+      # Tell Bing (and ChatGPT search, which uses Bing's index), Yandex and others
+      # about the change. The cPanel cron syncs within 5 minutes, so wait first.
+      - name: Ping IndexNow
+        run: |
+          sleep 360
+          urls=$(grep -o '<loc>[^<]*</loc>' dist/sitemap.xml | sed 's#</*loc>##g' | jq -R . | jq -s .)
+          body=$(jq -n --argjson urls "$urls" '{host:"ecoglass.ae", key:"c2a03eb4175bc5139d2700ccc05a28e7", keyLocation:"https://ecoglass.ae/c2a03eb4175bc5139d2700ccc05a28e7.txt", urlList:$urls}')
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$body")
+          echo "IndexNow response: $code"
