@@ -55,7 +55,7 @@ function footer() {
     </div>
     <div>
       <h2 class="footer-h">Services</h2>
-      <ul class="footer-list">${svc}</ul>
+      <ul class="footer-list">${svc}<li><a href="/guides/">Buyer guides</a></li></ul>
     </div>
     <div>
       <h2 class="footer-h">Visit or call</h2>
@@ -140,14 +140,18 @@ export function faqSchema(faqs) {
   };
 }
 
-export function page({ path, title, description, body, schema = [], bodyClass = '' }) {
+export function page({ path, title, description, body, schema = [], bodyClass = '', rawTitle = false, ogType = 'website' }) {
   const canonical = `${site.url}${path}`;
-  const fullTitle = path === '/' ? title : `${title} | ${site.name} Dubai`;
+  // Cloudflare (in front of the site) rewrites email addresses to "[email protected]" for anyone
+  // without JavaScript, including search and AI crawlers. The email_off comments switch that off.
+  // rawTitle: the title is already complete (brand included), so it is used as is.
+  const fullTitle = path === '/' || rawTitle ? title : `${title} | ${site.name} Dubai`;
   const ld = [organizationSchema(), ...schema]
     .map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`)
     .join('\n');
   return `<!doctype html>
 <html lang="en-AE">
+<!--email_off-->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -156,7 +160,7 @@ export function page({ path, title, description, body, schema = [], bodyClass = 
 <link rel="canonical" href="${canonical}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0f2324">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:locale" content="${site.locale}">
 <meta property="og:title" content="${esc(fullTitle)}">
@@ -187,6 +191,7 @@ ${body}
 ${footer()}
 <script src="/assets/js/main.js" defer></script>
 </body>
+<!--/email_off-->
 </html>
 `;
 }

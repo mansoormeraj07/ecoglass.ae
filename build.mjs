@@ -5,6 +5,8 @@ import { execSync } from 'node:child_process';
 import { allPages } from './src/pages.mjs';
 import { site } from './src/data/site.mjs';
 import { services } from './src/data/services.mjs';
+import { serviceContent } from './src/data/content.mjs';
+import { guides } from './src/data/guides.mjs';
 
 const out = 'dist';
 // lastmod = date of the last commit, so it only changes when the site really changes.
@@ -24,7 +26,7 @@ for (const [file, html, path] of allPages()) {
   if (path) urls.push(path);
 }
 
-const priority = (p) => (p === '/' ? '1.0' : p === '/services/' || p === '/contact/' ? '0.9' : p.startsWith('/services/') ? '0.8' : '0.6');
+const priority = (p) => (p === '/' ? '1.0' : p === '/services/' || p === '/contact/' ? '0.9' : p.startsWith('/services/') ? '0.8' : p.startsWith('/guides/') ? '0.7' : '0.6');
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${today}</lastmod><priority>${priority(p)}</priority></url>`).join('\n')}
@@ -58,11 +60,18 @@ const llms = `# ${site.name} (${site.domain})
 - Areas served: ${site.emirates.join(', ')}
 
 ## Services
-${services.map((s) => `- [${s.title}](${site.url}/services/${s.slug}/): ${s.short}`).join('\n')}
+${services.map((s) => `- [${s.title}](${site.url}/services/${s.slug}/): ${serviceContent[s.slug]?.answer || s.short}`).join('\n')}
+
+## Buyer guides
+${guides.map((g) => `- [${g.title}](${site.url}/guides/${g.slug}/): ${g.answer}`).join('\n')}
+
+## Pricing
+Prices depend on size and specification. ${site.name} offers a free site visit and measurement in Dubai, then a written quote.
 
 ## Pages
 - [Home](${site.url}/)
 - [All services](${site.url}/services/)
+- [Buyer guides](${site.url}/guides/)
 - [About](${site.url}/about/)
 - [Contact and free site visit](${site.url}/contact/)
 - [Main website: Eco Pergola](${site.parent.url})

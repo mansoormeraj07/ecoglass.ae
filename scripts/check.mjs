@@ -27,6 +27,14 @@ for (const f of files.filter((p) => !/google[0-9a-f]+\.html$/.test(p))) {
   const is404 = f.endsWith('404.html');
   const need = [/<title>[^<]{10,70}<\/title>/, /<meta name="description" content="[^"]{50,175}">/, /<link rel="canonical"/, /<html lang=/];
   if (!is404) need.forEach((re) => { if (!re.test(html)) errors.push(`${f}: missing or bad ${re}`); });
+  // Search snippet lengths: titles up to 60 characters, meta descriptions 120-160.
+  if (!is404) {
+    const unescape = (t) => t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+    const title = unescape((html.match(/<title>([^<]*)<\/title>/) || [, ''])[1]);
+    const desc = unescape((html.match(/<meta name="description" content="([^"]*)">/) || [, ''])[1]);
+    if (title.length > 60) errors.push(`${f}: title is ${title.length} characters (max 60)`);
+    if (desc.length < 120 || desc.length > 160) errors.push(`${f}: meta description is ${desc.length} characters (want 120-160)`);
+  }
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) errors.push(`${f}: expected 1 <h1>, found ${h1}`);
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {

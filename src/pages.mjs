@@ -1,5 +1,7 @@
 import { site } from './data/site.mjs';
 import { services } from './data/services.mjs';
+import { serviceContent } from './data/content.mjs';
+import { guides } from './data/guides.mjs';
 import { icons } from './lib/icons.mjs';
 import { page, esc, waLink, breadcrumbSchema, faqSchema } from './lib/layout.mjs';
 
@@ -65,6 +67,24 @@ const quoteForm = (preselect = '') => `<form class="quote-form" data-quote data-
     <p class="form-error" role="alert" hidden>Please add your name and phone number.</p>
   </div>
 </form>`;
+
+const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+const bySlug = (slug) => services.find((s) => s.slug === slug);
+
+const answerBox = (text) => `<div class="answer-box"><p class="eyebrow">Quick answer</p><p>${esc(text)}</p></div>`;
+
+const compareTable = (c) => `<div class="compare-scroll" role="region" aria-label="${esc(c.title)}" tabindex="0"><table class="compare">
+  <thead><tr>${c.head.map((h, i) => (i === 0 ? '<td></td>' : `<th scope="col">${esc(h)}</th>`)).join('')}</tr></thead>
+  <tbody>${c.rows.map(([label, ...cells]) => `<tr><th scope="row">${esc(label)}</th>${cells.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody>
+</table></div>`;
+
+const guideLinks = (slugs = []) =>
+  slugs
+    .map((g) => guides.find((x) => x.slug === g))
+    .filter(Boolean)
+    .map((g) => `<a href="/guides/${g.slug}/">${esc(g.title)}</a>`)
+    .join(', ');
 
 const ctaBand = (heading = 'Tell us about your project.') => `<section class="cta-band">
   <div class="wrap cta-inner">
@@ -239,7 +259,8 @@ function servicesIndex() {
 ${ctaBand()}`;
   return page({
     path: '/services/',
-    title: 'Glass & Aluminium Services',
+    title: 'Glass & Aluminium Services in Dubai | Eco Glass',
+    rawTitle: true,
     description:
       'Curtain walls, glass partitions, balustrades, shower enclosures, skylights, glass rooms, sliding and bifold doors, windows and canopies in Dubai.',
     body,
@@ -258,8 +279,9 @@ ${ctaBand()}`;
 
 function servicePage(s, i) {
   const path = `/services/${s.slug}/`;
-  const others = services.filter((o) => o.slug !== s.slug).slice(0, 3);
-  const faqs = [...s.faqs, generalFaqs[3]];
+  const c = serviceContent[s.slug] || {};
+  const others = c.related?.length ? c.related.map(bySlug).filter(Boolean) : services.filter((o) => o.slug !== s.slug).slice(0, 3);
+  const faqs = [...(c.faqs || []), ...s.faqs, generalFaqs[3]];
   const body = `
 <section class="page-hero service-hero">
   <div class="wrap service-hero-grid">
@@ -268,6 +290,7 @@ function servicePage(s, i) {
       <p class="eyebrow">${String(i + 1).padStart(2, '0')} · ${esc(s.keyword)}</p>
       <h1 class="display">${esc(s.title)}</h1>
       <p class="lead">${esc(s.intro)}</p>
+      ${c.answer ? answerBox(c.answer) : ''}
       <div class="hero-actions">
         <a class="btn btn-solid" href="${waLink(`Hello Eco Glass, I would like a quotation for ${s.title.toLowerCase()}.`)}" target="_blank" rel="noopener">${icons.whatsapp} Quote on WhatsApp</a>
         <a class="btn btn-line" href="tel:${site.phoneHref}">${icons.phone} ${site.phone}</a>
@@ -285,6 +308,26 @@ function servicePage(s, i) {
     </ul>
   </div>
 </section>
+${c.compare ? `
+<section class="section section-tight">
+  <div class="wrap">
+    <p class="eyebrow">Compare</p>
+    <h2 class="display h-sm">${esc(c.compare.title)}</h2>
+    ${c.compare.intro ? `<p class="section-intro compare-intro">${esc(c.compare.intro)}</p>` : ''}
+    ${compareTable(c.compare)}
+  </div>
+</section>` : ''}
+${c.guide ? `
+<section class="section section-tight">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">Buyer guide</p>
+      <h2 class="display h-sm">${esc(c.guide.title)}</h2>
+      ${c.guides?.length ? `<p class="section-intro">Read more: ${guideLinks(c.guides)}.</p>` : ''}
+    </div>
+    <ol class="guide-list">${c.guide.items.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>
+  </div>
+</section>` : ''}
 
 <section class="section section-mist">
   <div class="wrap two-col">
@@ -325,22 +368,133 @@ function servicePage(s, i) {
 
   return page({
     path,
-    title: `${s.title} in Dubai`,
-    description: `${s.short} Free site visit and quote from Eco Glass, Dubai.`,
+    title: c.seoTitle || `${s.title} in Dubai`,
+    rawTitle: Boolean(c.seoTitle),
+    description: c.metaDescription || `${s.short} Free site visit and quote from Eco Glass, Dubai.`,
     body,
     schema: [
       breadcrumbSchema([['Home', '/'], ['Services', '/services/'], [s.title, path]]),
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
+        '@id': `${site.url}${path}#service`,
         name: s.title,
+        alternateName: s.keyword,
         serviceType: s.title,
-        description: s.intro,
+        description: c.answer || s.intro,
         url: `${site.url}${path}`,
         provider: { '@id': `${site.url}/#business` },
+        brand: { '@type': 'Brand', name: site.name },
         areaServed: site.emirates.map((e) => ({ '@type': 'AdministrativeArea', name: e })),
+        audience: { '@type': 'Audience', audienceType: s.uses.join(', ') },
+        isRelatedTo: others.map((o) => ({ '@type': 'Service', name: o.title, url: `${site.url}/services/${o.slug}/` })),
       },
       faqSchema(faqs),
+    ],
+  });
+}
+
+/* ---------- guides ---------- */
+
+function guidesIndex() {
+  const path = '/guides/';
+  const body = `
+<section class="page-hero">
+  <div class="wrap">
+    ${breadcrumbs([['Home', '/'], ['Guides', path]])}
+    <p class="eyebrow">Buyer guides</p>
+    <h1 class="display">Glass, <em>explained plainly.</em></h1>
+    <p class="lead">Straight answers to the questions we hear on site visits across Dubai, written by the Eco Glass team.</p>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap">
+    <ul class="sister-cards" role="list">
+      ${guides.map((g) => `<li><a href="/guides/${g.slug}/"><h2 class="guide-card-h">${esc(g.title)}</h2><p>${esc(g.metaDescription)}</p><span class="pane-more">Read the guide ${icons.arrow}</span></a></li>`).join('')}
+    </ul>
+  </div>
+</section>
+${ctaBand()}`;
+  return page({
+    path,
+    title: 'Glass Buyer Guides for Dubai',
+    description: 'Plain-English guides to choosing glass in Dubai: safety glass types, partitions, balustrades, shower glass and skylights, from the Eco Glass team.',
+    body,
+    schema: [
+      breadcrumbSchema([['Home', '/'], ['Guides', path]]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Glass buyer guides',
+        url: `${site.url}${path}`,
+        hasPart: guides.map((g) => ({ '@type': 'Article', headline: g.title, url: `${site.url}/guides/${g.slug}/` })),
+      },
+    ],
+  });
+}
+
+function guidePage(g) {
+  const path = `/guides/${g.slug}/`;
+  const crumbs = [['Home', '/'], ['Guides', '/guides/'], [g.title, path]];
+  const related = g.services.map(bySlug).filter(Boolean);
+  const body = `
+<section class="page-hero">
+  <div class="wrap">
+    ${breadcrumbs(crumbs)}
+    <p class="eyebrow">Buyer guide · Eco Glass, Dubai</p>
+    <h1 class="display">${esc(g.title)}</h1>
+    ${answerBox(g.answer)}
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap two-col">
+    <div><p class="eyebrow">In this guide</p><ol class="mini-steps">${g.sections.map(([h]) => `<li><a href="#${slugify(h)}">${esc(h)}</a></li>`).join('')}</ol></div>
+    <article class="prose guide-body">
+      ${g.sections.map(([h, ps]) => `<h2 class="display h-sm" id="${slugify(h)}">${esc(h)}</h2>${ps.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('\n')}
+    </article>
+  </div>
+</section>
+${g.compare ? `<section class="section section-mist"><div class="wrap"><p class="eyebrow">Compare</p><h2 class="display h-sm">${esc(g.compare.title)}</h2>${compareTable(g.compare)}</div></section>` : ''}
+<section class="section">
+  <div class="wrap two-col">
+    <div><p class="eyebrow">FAQ</p><h2 class="display h-sm">Common questions</h2></div>
+    ${faqList(g.faqs)}
+  </div>
+</section>
+<section class="section section-mist">
+  <div class="wrap">
+    <h2 class="display h-sm">Services that use this glass</h2>
+    ${serviceCards(related)}
+    <p class="section-intro">Eco Glass is the glass division of Eco Pergola. For pergolas, cladding and metal works, visit our main website <a href="${site.parent.url}">ecopergola.ae</a>.</p>
+  </div>
+</section>
+${ctaBand('Not sure which glass you need? Ask us.')}`;
+  return page({
+    path,
+    title: g.seoTitle,
+    rawTitle: true,
+    description: g.metaDescription,
+    body,
+    ogType: 'article',
+    schema: [
+      breadcrumbSchema(crumbs),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: g.title,
+        description: g.metaDescription,
+        abstract: g.answer,
+        datePublished: g.published,
+        dateModified: g.updated || g.published,
+        url: `${site.url}${path}`,
+        mainEntityOfPage: `${site.url}${path}`,
+        inLanguage: 'en-AE',
+        author: { '@id': `${site.url}/#business` },
+        publisher: { '@id': `${site.url}/#business` },
+        image: `${site.url}/assets/img/og-image.png`,
+        about: related.map((s) => ({ '@type': 'Service', name: s.title, url: `${site.url}/services/${s.slug}/` })),
+      },
+      faqSchema(g.faqs),
     ],
   });
 }
@@ -399,7 +553,8 @@ function about() {
 ${ctaBand('Let’s build something clear.')}`;
   return page({
     path: '/about/',
-    title: 'About Us',
+    title: 'About Eco Glass | Glass Division of Eco Pergola, Dubai',
+    rawTitle: true,
     description: `Eco Glass is part of ${site.legalName}, Al Quoz, Dubai. 10+ years in UAE construction, 100+ clients, ISO 9001, 14001 and 45001 certified.`,
     body,
     schema: [breadcrumbSchema([['Home', '/'], ['About', '/about/']])],
@@ -436,7 +591,8 @@ function contact() {
 </section>`;
   return page({
     path: '/contact/',
-    title: 'Contact & Free Site Visit',
+    title: 'Contact Eco Glass Dubai | Free Site Visit & Quote',
+    rawTitle: true,
     description: `Call ${site.phone} or WhatsApp ${site.whatsapp}. Eco Glass, Al Quoz Industrial Area 3, Dubai. Open ${site.hours.short}, ${site.hours.label}.`,
     body,
     schema: [breadcrumbSchema([['Home', '/'], ['Contact', '/contact/']])],
@@ -463,6 +619,8 @@ export function allPages() {
     ['index.html', home(), '/'],
     ['services/index.html', servicesIndex(), '/services/'],
     ...services.map((s, i) => [`services/${s.slug}/index.html`, servicePage(s, i), `/services/${s.slug}/`]),
+    ['guides/index.html', guidesIndex(), '/guides/'],
+    ...guides.map((g) => [`guides/${g.slug}/index.html`, guidePage(g), `/guides/${g.slug}/`]),
     ['about/index.html', about(), '/about/'],
     ['contact/index.html', contact(), '/contact/'],
     ['404.html', notFound(), null],
