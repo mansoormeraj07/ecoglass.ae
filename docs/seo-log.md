@@ -2,6 +2,31 @@
 
 One entry per weekly run (newest first): date, numbers, keywords, competitors and what changed.
 
+## 2026-12-21 (week 2)
+
+**Numbers**
+- Google Search Console: still not readable. SEO Gets needs a paid subscription; OpenSEO has no Search Console link and 1 credit left. No numbers to compare with last week.
+- Bing: no data source connected.
+- OpenSEO rank tracker and AI visibility tracker: not run (would spend credits), so no positions or AI visibility data yet.
+
+**Health**
+- Live home, /services/, service pages, sitemap.xml (16 URLs), robots.txt and llms.txt all load. Contacts on the live site are correct.
+- Last "Publish to cPanel" run (2026-12-14) succeeded; IndexNow answered 200.
+- Issue #15 ("Weekly maintenance: problems found") was a false alarm: the GitHub runner could not reach ecosmartline.com (code 000), so the WhatsApp check said "CHANGED". Read via WebFetch, ecosmartline.com still shows +971 55 339 9107. The maintenance check now uses a browser user agent with retries, treats ecosmartline.com as warn-only, skips the contact comparison when a sister site cannot be read, and also checks /llms.txt.
+
+**Services this week:** skylights, glass rooms, sliding/bifold/pivot doors, aluminium windows.
+
+**Keywords:** skylight Dubai, walk-on glass Dubai, glass room Dubai, sunroom Dubai, bifold doors Dubai, sliding doors Dubai, sliding vs bifold doors, aluminium windows Dubai, guillotine windows Dubai, tilt and turn windows.
+
+**Competitors read:** almada-me.com (bifold doors: thresholds, bifold vs sliding table, specs), nerdbot.com article for Solo Dream (aluminium vs glass vs uPVC folding doors), radyinterior.ae (modern skylights), easternherald.com article for Mazari Contracting (types of aluminium doors and windows), window-land.vercel.app (Meadows glass room project). Gaps we filled: none of them gave a direct answer at the top; the skylight and window pages had no FAQ, no type comparison, and nothing on leaks, waterproofing, dust or heat; the glass room page had no buyer advice.
+
+**Changes**
+- Skylights, glass rooms, doors and windows pages: new quick answers, titles and meta descriptions, a comparison table each (fixed vs opening vs walk-on skylights; glass room vs pergola vs conservatory; sliding vs bifold vs pivot doors; sliding vs casement vs guillotine windows), a 5-6 step buyer guide each, and 21 new question FAQs (FAQPage schema). Cost questions use the standard answer.
+- New guide: /guides/sliding-vs-bifold-doors/ (Article + FAQPage + BreadcrumbList), linked from the doors, glass rooms and windows pages, the home page and llms.txt. Sitemap now has 17 URLs.
+- Home page: new "Quick answer" block that says what Eco Glass is (glass division of Eco Pergola), lists all 10 services and links to the guides and ecopergola.ae. Services index: quick answer too.
+
+**Next week:** glass canopies, spider glazing, curtain walls, shower enclosures (rotation). Ideas: "glass partition vs drywall" guide, "frameless vs framed shower" guide.
+
 ## 2026-12-14 (week 1)
 
 **Numbers**

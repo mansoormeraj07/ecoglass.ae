@@ -168,13 +168,38 @@ export const serviceContent = {
   },
 
   'skylights-glass-roofs': {
-    seoTitle: 'Skylights & Glass Roofs in Dubai | Eco Glass',
+    seoTitle: 'Skylights Dubai | Walk-On Glass & Glass Roofs | Eco Glass',
     metaDescription:
-      'Fixed and walk-on skylights, glass domes and glass roofs with aluminium framing for villa stairwells, lobbies and atriums in Dubai. Free site visit and quote.',
+      'Fixed, opening and walk-on skylights, glass domes and glass roofs for Dubai villas, lobbies and atriums. Laminated solar control glass. Free site visit.',
     answer:
-      'Eco Glass, the glass division of Eco Pergola in Dubai, builds fixed and walk-on skylights, glass domes and glass roofs with aluminium framing for villa stairwells, lobbies, atriums and courtyards. We check the roof structure on a free site visit first.',
+      'Eco Glass, the glass division of Eco Pergola in Dubai, builds fixed, opening and walk-on skylights, glass domes and glass roofs with aluminium framing for villa stairwells, lobbies, atriums and courtyards. In the UAE heat, a skylight should use laminated solar control glass, a proper upstand and a drained frame, and we check the roof structure on a free site visit first.',
+    compare: {
+      title: 'Fixed vs opening vs walk-on skylights',
+      intro: 'The three skylight types people in Dubai ask us about most. The best one depends on where it sits, whether you need fresh air and whether anyone will stand on it.',
+      head: ['', 'Fixed skylight', 'Opening (vented) skylight', 'Walk-on glass'],
+      rows: [
+        ['What it does', 'Brings daylight in, stays sealed', 'Brings daylight in and opens to let hot air out', 'Lets light through a floor or roof terrace you can walk on'],
+        ['Glass', 'Laminated, usually double glazed with solar control', 'Laminated, double glazed, on an opening frame', 'Thick multi-layer laminated toughened glass with an anti-slip surface'],
+        ['Good for', 'Stairwells, corridors, voids, atriums', 'Kitchens, bathrooms, stair cores that trap heat', 'Roof terraces and courtyards above a room, light wells'],
+        ['Things to plan', 'Heat gain and cleaning access', 'Rain and dust sensors, motor or manual opening', 'Loads, slip resistance and how the glass is supported'],
+      ],
+    },
+    guide: {
+      title: 'Planning a skylight in a Dubai villa',
+      items: [
+        ['Control the heat first', 'Glass on a flat roof faces the strongest sun of the day. Ask for double glazing with a solar control or low-e coating, and think about size: a smaller well-placed skylight often lights a room better than a large hot one.'],
+        ['Use safety glass overhead', 'The inner pane of any roof glazing should be laminated, so a broken pane stays in place instead of falling. See our guide on toughened vs laminated glass.'],
+        ['Get the waterproofing right', 'Most skylight leaks come from the joint between the frame and the roof, not the glass. A raised upstand, a drained frame and a properly finished roof membrane matter more than anything else.'],
+        ['Plan for dust and cleaning', 'Sand settles on roof glass quickly in the UAE. A small fall on the glass helps rain and washing water run off, and there should be safe access to clean it.'],
+        ['Check the structure', 'Cutting a new opening in an existing roof may need a structural check and, in many communities, an approval. We look at this on the site visit.'],
+      ],
+    },
     faqs: [
-      ['What glass is used for skylights?', 'Glass overhead is normally laminated, so it stays in place if it breaks, and often has a solar control coating to limit heat. See our toughened vs laminated glass guide.'],
+      ['What glass is used for skylights?', 'Glass overhead is normally laminated, so it stays in place if it breaks, and in the UAE it usually has a solar control or low-e coating in a double-glazed unit to limit heat.'],
+      ['Do skylights make a room hot in Dubai?', 'They can if the glass is wrong. Solar control double glazing, a sensible size and, where needed, an opening vent or shading keep the heat down while still bringing in daylight.'],
+      ['Do glass skylights leak?', 'A well-built skylight should not. Leaks almost always come from a poor upstand or roof joint, so the frame, drainage and waterproofing detail are as important as the glass.'],
+      ['What is walk-on glass?', 'A glass floor or roof panel strong enough to walk on, made from several layers of laminated toughened glass with an anti-slip finish, so daylight can reach the room below.'],
+      ['Can a skylight open for ventilation?', 'Yes. Opening skylights can be manual or motorised and let hot air escape from stairwells, kitchens and bathrooms.'],
       ['How much does a skylight cost in Dubai?', COST_ANSWER],
     ],
     related: ['glass-rooms', 'glass-canopies', 'glass-facades-curtain-walls'],
@@ -182,33 +207,122 @@ export const serviceContent = {
   },
 
   'glass-rooms': {
-    seoTitle: 'Glass Rooms & Sunrooms in Dubai | Eco Glass',
+    seoTitle: 'Glass Rooms Dubai | Sunrooms & Garden Rooms | Eco Glass',
     metaDescription:
-      'Glass rooms for villa gardens, terraces and roof decks in Dubai, with glass or solid roofs and sliding or bifold glass walls. Designed and built to measure.',
+      'Glass rooms and sunrooms for Dubai villa gardens, terraces and roof decks, with glass or solid roofs and sliding or bifold glass walls. Made to measure.',
     answer:
-      'Eco Glass, part of Eco Pergola in Al Quoz, designs and builds glass rooms for villa gardens, terraces, roof decks and majlis extensions in Dubai, combining aluminium framing, a glass or solid roof and sliding or bifold glass walls.',
-    faqs: [['How much does a glass room cost in Dubai?', COST_ANSWER]],
+      'Eco Glass, part of Eco Pergola in Al Quoz, designs and builds glass rooms for villa gardens, terraces, roof decks and majlis extensions in Dubai. Each one combines an aluminium frame, a glass or solid roof and sliding or bifold glass walls, and is planned around heat, shade and air conditioning so it can be used in the UAE summer.',
+    compare: {
+      title: 'Glass room vs pergola vs conservatory',
+      intro: 'All three add outdoor living space to a villa. They differ in how enclosed they are and how you use them through the year.',
+      head: ['', 'Glass room', 'Aluminium pergola', 'Traditional conservatory'],
+      rows: [
+        ['Enclosure', 'Fully enclosed with glass walls that open', 'Open sides, covered or louvred roof', 'Fully enclosed, often with low walls'],
+        ['Roof', 'Glass, solid insulated panels or louvres', 'Fixed or opening louvres', 'Usually all glass'],
+        ['Use in summer', 'Yes, with solar control glass, shade and air conditioning', 'Shade only, best in cooler months', 'Often too hot without heavy shading'],
+        ['Good for', 'Garden lounges, majlis, home office, dining', 'Shade over terraces, pools and parking', 'Cooler climates'],
+      ],
+    },
+    guide: {
+      title: 'How to plan a glass room for the UAE climate',
+      items: [
+        ['Decide how you will use it', 'A sitting room, majlis, dining area or home office each needs different light, privacy and cooling. Start with the use, then choose the roof and walls.'],
+        ['Choose the roof carefully', 'A full glass roof gives the most light but the most heat. A solid insulated roof with a skylight strip, or an opening louvre roof, is often more comfortable in Dubai.'],
+        ['Use solar control glass', 'Double glazing with a solar control or low-e coating on the walls and roof keeps the room cooler and cuts the air conditioning load.'],
+        ['Plan the opening walls', 'Sliding walls keep a slim look and big panes. Bifold walls open almost the full width to the garden. See our guide on sliding vs bifold doors.'],
+        ['Think about shade, power and drainage', 'Blinds, ceiling fans, air conditioning, lighting, sockets and rainwater drainage are far easier to plan at the drawing stage than after the room is built.'],
+        ['Check community rules', 'Many Dubai communities have rules for structures in gardens and on roofs. We advise on what is needed during the site visit.'],
+      ],
+    },
+    faqs: [
+      ['Can you use a glass room in the Dubai summer?', 'Yes, if it is designed for it. Solar control double glazing, a shaded or insulated roof and air conditioning make a glass room usable all year.'],
+      ['What is the difference between a glass room and a pergola?', 'A pergola is a shade structure with open sides. A glass room is fully enclosed with glass walls that can open, so it can be cooled and used as a real room.'],
+      ['Should a glass room have a glass roof?', 'Not always. A full glass roof gives the most daylight but also the most heat. Many villa owners choose a solid insulated roof or a louvre roof with some glass.'],
+      ['Can you build a glass room on a roof terrace?', 'Often, yes. We check the structure, drainage and community rules on the site visit before proposing a design.'],
+      ['Can a glass room be added to an existing pergola?', 'In many cases glass walls can be added around an aluminium pergola. Our main company Eco Pergola builds the pergolas, so both can be planned together.'],
+      ['How much does a glass room cost in Dubai?', COST_ANSWER],
+    ],
     related: ['sliding-bifold-pivot-doors', 'skylights-glass-roofs', 'glass-canopies'],
+    guides: ['sliding-vs-bifold-doors'],
   },
 
   'sliding-bifold-pivot-doors': {
-    seoTitle: 'Sliding, Bifold & Pivot Glass Doors Dubai | Eco Glass',
+    seoTitle: 'Sliding & Bifold Doors Dubai | Pivot Doors | Eco Glass',
     metaDescription:
-      'Minimalist sliding doors, bifold doors and pivot entrance doors on tested aluminium systems for villas, terraces and shopfronts in Dubai. Free site visit.',
+      'Minimalist sliding doors, aluminium bifold doors and pivot entrance doors for Dubai villas, terraces and shopfronts, on tested systems. Free site visit.',
     answer:
-      'Eco Glass, the glass division of Eco Pergola in Dubai, supplies and installs minimalist sliding doors, bifold doors and pivot entrance doors on tested aluminium systems including Schüco, Gutmann, Alumil, EFP by Kömmerling and Altest.',
-    faqs: [['How much do sliding or bifold doors cost in Dubai?', COST_ANSWER]],
+      'Eco Glass, the glass division of Eco Pergola in Dubai, supplies and installs minimalist sliding doors, aluminium bifold doors and pivot entrance doors on tested systems including Schüco, Gutmann, Alumil, EFP by Kömmerling and Altest. Sliding doors suit wide views and large panes; bifold doors suit openings you want to open almost completely.',
+    compare: {
+      title: 'Sliding vs bifold vs pivot doors',
+      intro: 'Three ways to put a large glass door in a villa or shopfront. The right one depends on how wide the opening is, how often it is fully opened and the look you want.',
+      head: ['', 'Sliding doors', 'Bifold doors', 'Pivot doors'],
+      rows: [
+        ['How it opens', 'Large panels slide past each other on a track', 'Narrower panels fold and stack to one or both sides', 'One large leaf turns on a pivot set in from the edge'],
+        ['Clear opening', 'Part of the width (one panel stays behind another) unless pocketed into the wall', 'Almost the full width', 'One wide leaf'],
+        ['Glass and view', 'Largest panes and slimmest frames when closed', 'More frames in the view when closed', 'One big pane, a statement entrance'],
+        ['Good for', 'Living rooms facing a view, apartments, everyday use', 'Terraces, pool decks, glass rooms, restaurants', 'Villa main entrances'],
+        ['Space needed', 'None in the room', 'Space for the stacked panels', 'Room for the leaf to swing'],
+      ],
+    },
+    guide: {
+      title: 'Choosing large glass doors for a Dubai villa',
+      items: [
+        ['Pick the opening type by how you live', 'If the doors stay closed most of the year with the AC on, a minimalist sliding door gives the best view. If you often open the whole wall in winter, bifold doors are worth it.'],
+        ['Ask for thermally broken profiles', 'A thermal break in the aluminium stops heat travelling through the frame. With double glazing it keeps rooms cooler and reduces condensation.'],
+        ['Choose the threshold carefully', 'A flush threshold gives a level floor from inside to outside but needs good drainage outside. A raised threshold keeps out wind-driven rain and sand better.'],
+        ['Check seals and rollers', 'In dusty, humid conditions, good gaskets, brushes and stainless steel rollers decide how well a door slides after a few years.'],
+        ['Use safety glass', 'Glass doors use toughened or laminated safety glass, often in double-glazed units. See our toughened vs laminated glass guide.'],
+      ],
+    },
+    faqs: [
+      ['Which is better, sliding or bifold doors?', 'Neither is better for every home. Sliding doors give bigger panes and slimmer frames; bifold doors open almost the full width. Read our sliding vs bifold doors guide for a full comparison.'],
+      ['Are bifold doors good in Dubai?', 'Yes, on a tested aluminium system with thermally broken profiles, good seals and the right threshold for the location. They are popular for terraces, pool decks and glass rooms.'],
+      ['What is a minimalist sliding door?', 'A sliding door with very slim aluminium frames, sometimes hidden in the floor and ceiling, so the glass panes look almost frameless.'],
+      ['Can sliding doors be fully hidden in the wall?', 'Yes. Pocket sliding doors slide into a cavity in the wall. This has to be planned before the wall is built or rebuilt.'],
+      ['What is a pivot door?', 'A door that turns on a pivot set in from its edge instead of side hinges, which allows a very large and heavy leaf. It is often used as a villa main entrance.'],
+      ['How much do sliding or bifold doors cost in Dubai?', COST_ANSWER],
+    ],
     related: ['aluminium-windows', 'glass-rooms', 'glass-facades-curtain-walls'],
+    guides: ['sliding-vs-bifold-doors', 'toughened-vs-laminated-glass'],
   },
 
   'aluminium-windows': {
     seoTitle: 'Aluminium Windows Dubai | Guillotine & Sliding | Eco Glass',
     metaDescription:
-      'Made-to-measure aluminium sliding, casement and guillotine windows with thermally broken profiles and double or laminated glazing for Dubai villas and shops.',
+      'Made-to-measure aluminium sliding, casement, tilt and turn and guillotine windows with thermally broken profiles and double glazing for Dubai villas and shops.',
     answer:
-      'Eco Glass, part of Eco Pergola in Al Quoz, makes aluminium sliding, hinged, casement and vertical sliding guillotine windows to measure for villas, apartments, restaurants and commercial buildings in Dubai, with thermally broken profiles and double or laminated glazing.',
-    faqs: [['How much do aluminium windows cost in Dubai?', COST_ANSWER]],
+      'Eco Glass, part of Eco Pergola in Al Quoz, makes aluminium sliding, hinged, casement and vertical sliding guillotine windows to measure for villas, apartments, restaurants and commercial buildings in Dubai. For the UAE climate we recommend thermally broken profiles with double glazing, chosen to cut heat, noise and dust.',
+    compare: {
+      title: 'Sliding vs casement vs guillotine windows',
+      intro: 'The window types we fit most often. They differ in how they open, how well they seal and where they fit best.',
+      head: ['', 'Sliding window', 'Casement / tilt and turn', 'Guillotine (vertical sliding)'],
+      rows: [
+        ['How it opens', 'Sashes slide sideways on a track', 'Sash swings open on hinges, or tilts in at the top', 'Large glass panels slide up and down, often motorised'],
+        ['Sealing against dust and heat', 'Good with quality brushes and gaskets', 'Very good, the sash presses onto the seals', 'Good when closed'],
+        ['Space needed', 'None, opens within the frame', 'Room for the sash to swing', 'None, glass moves vertically'],
+        ['Good for', 'Bedrooms, living rooms, apartments', 'Bathrooms, kitchens, high-rise, where sealing matters', 'Restaurants, cafe counters, kitchens and terraces that open up'],
+      ],
+    },
+    guide: {
+      title: 'How to choose aluminium windows in the UAE',
+      items: [
+        ['Ask for a thermal break', 'A thermally broken profile has an insulating strip between the inside and outside aluminium, so the frame does not carry outside heat into the room.'],
+        ['Choose the glass for the side of the house', 'West and south facing windows take the most sun. Double glazing with a solar control or low-e coating makes the biggest difference there.'],
+        ['Think about noise', 'Near main roads or the airport, laminated glass in a double-glazed unit cuts noise far better than single glazing.'],
+        ['Check the seals', 'Gaskets and brushes keep out sand and dust. Casement and tilt and turn windows usually seal tighter than sliding windows.'],
+        ['Plan the replacement in an occupied home', 'Old windows can be replaced room by room so the villa stays in use. We agree the sequence with you before we start.'],
+      ],
+    },
+    faqs: [
+      ['Which windows are best for Dubai villas?', 'Thermally broken aluminium windows with double glazing suit the UAE climate best. The opening type depends on the room: sliding for living areas, casement or tilt and turn where sealing matters most.'],
+      ['What is a guillotine window?', 'A large vertical sliding window whose glass panels move up and down, usually by motor, so a restaurant, kitchen or terrace can be opened fully and closed again.'],
+      ['Are aluminium windows better than uPVC in Dubai?', 'Aluminium is stronger, allows slimmer frames and larger panes, and does not soften in strong heat. With a thermal break it also insulates well, which is why it is the usual choice for villas here.'],
+      ['Does double glazing reduce heat?', 'Yes. Double glazing with a solar control or low-e coating cuts the heat coming through the glass and lowers the load on the air conditioning.'],
+      ['What is a tilt and turn window?', 'A window that tilts in at the top for safe ventilation, or swings fully open like a door for cleaning, from one handle.'],
+      ['How much do aluminium windows cost in Dubai?', COST_ANSWER],
+    ],
     related: ['sliding-bifold-pivot-doors', 'glass-facades-curtain-walls', 'glass-rooms'],
+    guides: ['sliding-vs-bifold-doors'],
   },
 
   'glass-canopies': {
