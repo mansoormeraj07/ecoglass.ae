@@ -384,3 +384,5 @@ a:hover .pane-more .icon { transform: translateX(4px); }
   .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+.home-answer .answer-box { margin-top: 0; max-width: 52rem; }
+.home-answer .section-intro { margin-top: 1rem; max-width: 52rem; }

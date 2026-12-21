@@ -130,6 +130,13 @@ function home() {
   </div>
 </section>
 
+<section class="section section-tight home-answer">
+  <div class="wrap">
+    ${answerBox(`Eco Glass is the glass division of Eco Pergola (${site.legalName}), based in Al Quoz, Dubai. We design, fabricate and install glass facades and curtain walls, frameless glass partitions, glass balustrades, shower enclosures, skylights, glass rooms, sliding and bifold doors, aluminium windows, glass canopies and spider glazing for villas and commercial projects across the UAE, with a free site visit and written quote.`)}
+    <p class="section-intro">New to glass? Read our <a href="/guides/">buyer guides</a>, such as <a href="/guides/toughened-vs-laminated-glass/">toughened vs laminated glass</a> and <a href="/guides/sliding-vs-bifold-doors/">sliding vs bifold doors</a>. For pergolas and metal works, visit our main website <a href="${site.parent.url}">ecopergola.ae</a>.</p>
+  </div>
+</section>
+
 <section class="marquee" aria-label="What we install">
   <div class="marquee-track">${[...services, ...services].map((s) => `<span>${esc(s.title)}</span>`).join('')}</div>
 </section>
@@ -245,6 +252,7 @@ function servicesIndex() {
     <p class="eyebrow">Services</p>
     <h1 class="display">Glass & aluminium systems, <em>made to measure.</em></h1>
     <p class="lead">Every system is drawn, fabricated and installed by our own team in Dubai.</p>
+    ${answerBox("Eco Glass installs ten glass and aluminium systems in Dubai and the UAE: curtain walls, glass partitions, balustrades, shower enclosures, skylights, glass rooms, sliding and bifold doors, aluminium windows, glass canopies and spider glazing. Every project starts with a free site visit and a written quote.")}
   </div>
 </section>
 <section class="section section-tight">
@@ -418,7 +426,7 @@ ${ctaBand()}`;
   return page({
     path,
     title: 'Glass Buyer Guides for Dubai',
-    description: 'Plain-English guides to choosing glass in Dubai: safety glass types, partitions, balustrades, shower glass and skylights, from the Eco Glass team.',
+    description: 'Plain-English guides to choosing glass in Dubai: toughened vs laminated glass, sliding vs bifold doors and more, from the Eco Glass team.',
     body,
     schema: [
       breadcrumbSchema([['Home', '/'], ['Guides', path]]),
