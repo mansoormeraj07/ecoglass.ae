@@ -2,6 +2,31 @@
 
 One entry per weekly run (newest first): date, numbers, keywords, competitors and what changed.
 
+## 2026-12-28 (week 3)
+
+**Numbers**
+- Google Search Console: still not readable (SEO Gets needs a paid subscription). Nothing to compare with last week.
+- Bing: no data source connected.
+- OpenSEO: 1 credit left; rank tracker and AI visibility tracker not run, so there are no positions or AI visibility data.
+
+**Health**
+- Live home, /services/, canopy and shower pages, sitemap.xml (17 URLs), robots.txt and llms.txt all load. Contacts are correct.
+- Last "Publish to cPanel" run (2026-12-21) succeeded; IndexNow answered 200. No open "Weekly maintenance: problems found" issues.
+
+**Services this week:** glass canopies, spider glazing, curtain walls, shower enclosures. All 10 services now have a comparison table, buyer guide and question FAQs.
+
+**Keywords:** glass canopy Dubai, spider glazing Dubai, curtain wall company Dubai, shower glass Dubai, frameless vs framed shower, stick vs unitised curtain wall.
+
+**Competitors read:** delightifm.com (canopies: mostly fabric and steel, little on glass), alabbargroup.com (point-fixed facades: engineering detail, no FAQ), technal.com Middle East (single glazed curtain wall), burhani.glass (shower enclosures, 7 FAQs), glassworld.pages.dev (shower types, no FAQ), dubaiclean.com (shower partitions). Technical background: pilkington.com, constructionspecifier.com, heatandplumb.com.
+
+**Changes**
+- Canopies and spider pages: fuller quick answers, new meta descriptions, first comparison tables (cantilever vs tie-rod vs framed; steel vs glass fin vs cable supports), 6-step buyer guides and 12 new FAQs.
+- Curtain wall and shower pages: 8 new FAQs and links to the new guides.
+- New guides: /guides/frameless-vs-framed-shower/ and /guides/curtain-wall-types/ (Article + FAQPage + BreadcrumbList), linked from the service pages, home page and llms.txt. Sitemap: 17 to 19 URLs.
+- "Guides" added to the main menu, so every page links to the guides.
+
+**Next week:** second pass on glass partitions and balustrades, plus two others from the rotation. Ideas: "glass partition vs drywall" and "glass balustrade types" guides.
+
 ## 2026-12-21 (week 2)
 
 **Numbers**

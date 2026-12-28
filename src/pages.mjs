@@ -133,7 +133,7 @@ function home() {
 <section class="section section-tight home-answer">
   <div class="wrap">
     ${answerBox(`Eco Glass is the glass division of Eco Pergola (${site.legalName}), based in Al Quoz, Dubai. We design, fabricate and install glass facades and curtain walls, frameless glass partitions, glass balustrades, shower enclosures, skylights, glass rooms, sliding and bifold doors, aluminium windows, glass canopies and spider glazing for villas and commercial projects across the UAE, with a free site visit and written quote.`)}
-    <p class="section-intro">New to glass? Read our <a href="/guides/">buyer guides</a>, such as <a href="/guides/toughened-vs-laminated-glass/">toughened vs laminated glass</a> and <a href="/guides/sliding-vs-bifold-doors/">sliding vs bifold doors</a>. For pergolas and metal works, visit our main website <a href="${site.parent.url}">ecopergola.ae</a>.</p>
+    <p class="section-intro">New to glass? Read our <a href="/guides/">buyer guides</a>, such as <a href="/guides/toughened-vs-laminated-glass/">toughened vs laminated glass</a>, <a href="/guides/sliding-vs-bifold-doors/">sliding vs bifold doors</a>, <a href="/guides/frameless-vs-framed-shower/">frameless vs framed showers</a> and <a href="/guides/curtain-wall-types/">curtain wall types</a>. For pergolas and metal works, visit our main website <a href="${site.parent.url}">ecopergola.ae</a>.</p>
   </div>
 </section>
 
@@ -426,7 +426,7 @@ ${ctaBand()}`;
   return page({
     path,
     title: 'Glass Buyer Guides for Dubai',
-    description: 'Plain-English guides to choosing glass in Dubai: toughened vs laminated glass, sliding vs bifold doors and more, from the Eco Glass team.',
+    description: 'Plain-English guides to choosing glass in Dubai: glass types, sliding vs bifold doors, shower glass and curtain wall types, from Eco Glass.',
     body,
     schema: [
       breadcrumbSchema([['Home', '/'], ['Guides', path]]),
@@ -471,12 +471,12 @@ ${g.compare ? `<section class="section section-mist"><div class="wrap"><p class=
 </section>
 <section class="section section-mist">
   <div class="wrap">
-    <h2 class="display h-sm">Services that use this glass</h2>
+    <h2 class="display h-sm">Related services</h2>
     ${serviceCards(related)}
     <p class="section-intro">Eco Glass is the glass division of Eco Pergola. For pergolas, cladding and metal works, visit our main website <a href="${site.parent.url}">ecopergola.ae</a>.</p>
   </div>
 </section>
-${ctaBand('Not sure which glass you need? Ask us.')}`;
+${ctaBand('Not sure what you need? Ask us.')}`;
   return page({
     path,
     title: g.seoTitle,
