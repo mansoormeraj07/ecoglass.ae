@@ -11,6 +11,7 @@ export const waLink = (text = 'Hello Eco Glass, I would like a quotation.') =>
 const nav = [
   ['/', 'Home'],
   ['/services/', 'Services'],
+  ['/guides/', 'Guides'],
   ['/about/', 'About'],
   ['/contact/', 'Contact'],
 ];

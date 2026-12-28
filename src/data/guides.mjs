@@ -109,4 +109,120 @@ export const guides = [
     ],
     services: ['sliding-bifold-pivot-doors', 'glass-rooms', 'aluminium-windows'],
   },
+  {
+    slug: 'frameless-vs-framed-shower',
+    title: 'Frameless vs framed shower glass: which should you choose?',
+    seoTitle: 'Frameless vs Framed Shower Glass in Dubai | Eco Glass',
+    metaDescription:
+      'Frameless, semi-framed or framed shower glass for a Dubai bathroom? Compare thickness, leaks, cleaning, hard water, doors and small bathroom layouts.',
+    published: '2026-12-28',
+    answer:
+      'Choose frameless shower glass if you want an open look and easy cleaning, and your walls are solid and reasonably straight. Choose semi-framed or framed glass if the walls are uneven, the glass needs more support or you want extra sealing at the edges. All of them should use toughened safety glass made to site measurements.',
+    sections: [
+      ['What the names mean', [
+        'A frameless enclosure uses thicker glass that supports itself, held by hinges, clamps or a slim wall channel. A semi-framed enclosure has aluminium on some edges, often at the walls or along the top. A framed enclosure has a profile around every panel and the door.',
+        'The words are used loosely, so ask to see on a drawing exactly which edges will have metal on them.',
+      ]],
+      ['Glass thickness', [
+        'Frameless showers commonly use 8 mm or 10 mm toughened glass, because the glass carries its own weight. Framed showers can use thinner glass, often around 5 mm or 6 mm, because the frame does part of the work.',
+        'Thicker is not always better. A heavier door needs stronger hinges and a wall that can hold them.',
+      ]],
+      ['Leaks and splashes', [
+        'No enclosure with a door is sealed like a tank. Frameless doors have small gaps closed by clear strips, and good alignment keeps water in. Framed doors have more overlap at the edges, which is more forgiving.',
+        'Layout matters as much as the frame. Point the shower head away from the door, and make sure the floor falls towards the drain rather than towards the opening.',
+      ]],
+      ['Cleaning and hard water', [
+        'Mineral marks are the most common complaint about shower glass in Dubai. Frameless glass has fewer corners and tracks where soap and scale can collect, so it is quicker to wipe.',
+        'A squeegee after each shower does more than any product. A water-repellent coating can make cleaning easier, but it wears off over time and does not replace wiping.',
+      ]],
+      ['Small bathrooms', [
+        'Clear frameless glass keeps the room visually open. If a hinged door would hit the toilet or basin, consider a sliding door, a door that opens both ways or a fixed screen.',
+        'A fixed walk-in screen has no moving parts, but it needs enough length to stop splashes. In a very short space, a door usually keeps the floor drier.',
+      ]],
+      ['Walls, floors and fixings', [
+        'Frameless hinges put real weight on the wall. Solid block or concrete is ideal. Lightweight partition walls may need reinforcement behind the tiles, which is easiest to add before tiling.',
+        'Glass should be measured after the tiles are finished, because a few millimetres decide whether the door closes properly.',
+      ]],
+    ],
+    compare: {
+      title: 'Frameless vs semi-framed vs framed at a glance',
+      head: ['', 'Frameless', 'Semi-framed', 'Framed'],
+      rows: [
+        ['Look', 'Most open and modern', 'Light, with some metal', 'Metal around every panel'],
+        ['Common glass thickness', '8 mm or 10 mm', '6 mm to 8 mm', '5 mm or 6 mm'],
+        ['Cleaning', 'Easiest', 'Moderate', 'Most corners to clean'],
+        ['Uneven walls', 'Least forgiving', 'More forgiving', 'Most forgiving'],
+        ['Splash control', 'Good with careful alignment', 'Good', 'Very good'],
+        ['Best for', 'Main bathrooms and renovations with solid walls', 'Apartments and family bathrooms', 'Practical, hard-working bathrooms'],
+      ],
+    },
+    faqs: [
+      ['Do frameless showers leak?', 'A well-measured and well-aligned frameless shower keeps water in during normal use, but it is not completely watertight. Seals on the door edges and a floor that falls to the drain make the biggest difference.'],
+      ['Is 8 mm or 10 mm glass better for a shower?', 'Both work well. 8 mm suits most enclosures, while 10 mm feels more solid and suits taller or wider panels. The door size, hinges and wall decide which is right.'],
+      ['When should shower glass be measured?', 'After the wall and floor tiles are finished. Toughened glass cannot be trimmed later, so it must be made to the final sizes.'],
+      ['Which shower is best for a small bathroom?', 'Clear glass with a sliding door or a compact fixed screen usually works best, because nothing swings into the room.'],
+      ['How do I stop water marks on shower glass?', 'Wipe the glass with a squeegee after every shower and clean it weekly with a mild, non-abrasive cleaner. Keep vinegar and other acids away from marble and natural stone.'],
+      ['How often should shower seals be replaced?', 'Replace them when they turn hard, yellow or loose, or when water starts to escape. The strips are designed to be changed without replacing the glass.'],
+      ['How much does a frameless shower cost in Dubai?', COST_ANSWER],
+    ],
+    services: ['shower-enclosures', 'frameless-glass-partitions', 'aluminium-windows'],
+  },
+  {
+    slug: 'curtain-wall-types',
+    title: 'Curtain wall types explained: stick, unitised and spider',
+    seoTitle: 'Curtain Wall Types: Stick, Unitised, Spider | Eco Glass',
+    metaDescription:
+      'Stick, unitised, structural glazed or spider? A plain guide to curtain wall types for Dubai buildings, with heat, water, testing and maintenance advice.',
+    published: '2026-12-28',
+    answer:
+      'A stick curtain wall is assembled piece by piece on site and suits smaller or irregular facades. A unitised curtain wall arrives as finished glazed panels and suits large, repetitive elevations. Spider glazing holds glass at points without a grid and suits lobbies and feature walls. In Dubai, the glass and thermal break matter as much as the system type.',
+    sections: [
+      ['What a curtain wall does', [
+        'A curtain wall is an outer skin that hangs on the building and does not hold it up. It carries its own weight and the wind, and passes both back to the floor slabs. It also has to keep out water, dust, heat and noise.',
+      ]],
+      ['Stick curtain walls', [
+        'Vertical mullions are fixed to the slabs first, then horizontal transoms, then the glass. The parts are easy to transport and can be adjusted to suit corners and irregular shapes.',
+        'The trade-off is time and care on site. More joints are made at height, so the quality of the sealing depends on the installers and on regular checks.',
+      ]],
+      ['Unitised curtain walls', [
+        'Panels, often one storey high, are assembled, glazed and sealed in a workshop, then lifted and interlocked on the building. Site work is faster and the critical seals are made under controlled conditions.',
+        'Unitised systems need more design work before the first panel is made, and accurate brackets on the slab. They make most sense when the same panel repeats many times.',
+      ]],
+      ['Structural glazed and capped finishes', [
+        'Both stick and unitised walls can look different from outside. A capped system has visible aluminium strips over the joints. A structural glazed system bonds the glass to the frame with structural silicone, so the outside looks smooth.',
+        'Structural silicone is a load-bearing joint, so preparation, curing and quality checks are essential. Bonding in a workshop is easier to control than bonding on site.',
+      ]],
+      ['Spider glazing', [
+        'Stainless steel fittings hold the glass near the corners, supported by steel, glass fins or cables. It gives the clearest view, but it needs a support structure of its own and is normally kept for entrances, lobbies and showrooms rather than a whole tower.',
+      ]],
+      ['Heat, water and testing in the UAE', [
+        'Ask for the performance of the whole wall, not only the centre of the glass, because the frame and edges let heat through too. Thermally broken profiles and solar control double glazing reduce the load on the air conditioning.',
+        'A tested system has been checked for air leakage, water penetration and wind resistance. On larger projects the consultant may also ask for a project mock-up or water tests on site.',
+      ]],
+      ['Care over the years', [
+        'Clean the glass and frames regularly, keep the drainage slots clear and have gaskets and sealants inspected. Agree the cleaning access and the way to replace a panel before the design is approved.',
+      ]],
+    ],
+    compare: {
+      title: 'Curtain wall types at a glance',
+      head: ['', 'Stick', 'Unitised', 'Spider'],
+      rows: [
+        ['Assembled', 'On site, piece by piece', 'In the workshop, as finished panels', 'On site, onto a support structure'],
+        ['Site speed', 'Slower', 'Faster once panels arrive', 'Depends on the support structure'],
+        ['Design time before work starts', 'Shorter', 'Longer', 'Longer, engineered for each wall'],
+        ['Irregular shapes', 'Easy to adapt', 'Best with repeated panels', 'Possible, with special fittings'],
+        ['Look', 'Aluminium grid or smooth structural glazing', 'Aluminium grid or smooth structural glazing', 'Frameless'],
+        ['Best for', 'Low and mid-rise, showrooms, villas', 'Large elevations and towers', 'Lobbies, entrances, feature walls'],
+      ],
+    },
+    faqs: [
+      ['Which curtain wall is best for a low-rise building?', 'Usually a stick system, because it adapts to the building and does not need the repetition that makes unitised panels worthwhile.'],
+      ['Is a unitised curtain wall better than a stick system?', 'Not always. Unitised is faster on site and sealed in controlled conditions, which suits large repetitive facades. Stick is more practical for small or irregular ones.'],
+      ['What is a structural glazed curtain wall?', 'One where structural silicone bonds the glass to the frame, so there are no visible aluminium caps outside. It can be a stick or a unitised system.'],
+      ['Should a curtain wall in Dubai be double glazed?', 'For an air-conditioned building, yes in almost every case. Double glazing with a solar control or low-e coating cuts heat gain and noise. Single glazing is mainly for internal screens or unconditioned spaces.'],
+      ['How long does a curtain wall last?', 'A well-built aluminium curtain wall is expected to last for decades. Gaskets and sealants age sooner than the frame, so they need inspection and occasional replacement.'],
+      ['How much does a curtain wall cost in Dubai?', COST_ANSWER],
+    ],
+    services: ['glass-facades-curtain-walls', 'spider-glass-systems', 'aluminium-windows'],
+  },
 ];

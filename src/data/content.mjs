@@ -46,11 +46,15 @@ export const serviceContent = {
     faqs: [
       ['What is the difference between a curtain wall and a window wall?', 'A curtain wall hangs on the outside of the building structure and runs past the floor slabs as one continuous skin. A window wall sits between the slabs, floor by floor. Curtain walls give a more continuous glass look on the elevation.'],
       ['Which glass is best for a curtain wall in Dubai?', 'Usually double glazing with a solar control or low-e coating, chosen to cut heat gain while keeping good daylight. The exact glass is selected for each project and shown in the submittals.'],
+      ['Should I choose a stick or a unitised curtain wall?', 'Stick suits smaller or irregular facades because it is adjusted on site. Unitised suits large elevations with repeated panels because the panels arrive already glazed. See our guide to curtain wall types.'],
+      ['Is single or double glazing better for a curtain wall?', 'Double glazing, for any air-conditioned space in the UAE. It cuts heat and noise. Single glazing is mainly used for internal screens and covered areas that are not cooled.'],
+      ['What is structural glazing?', 'A finish where structural silicone bonds the glass to the aluminium behind it, so the outside of the facade looks smooth with no visible caps.'],
+      ['Why do curtain walls leak, and can it be prevented?', 'The usual causes are aged gaskets, failed sealant and blocked drainage slots. A tested system, careful installation and regular inspection prevent most leaks.'],
       ['How much does a curtain wall cost in Dubai?', COST_ANSWER],
       ['Can you add a glass facade to an existing building or villa?', 'Often, yes. We visit the site, check the structure and the openings, and propose a system that suits it.'],
     ],
     related: ['spider-glass-systems', 'sliding-bifold-pivot-doors', 'aluminium-windows'],
-    guides: ['toughened-vs-laminated-glass'],
+    guides: ['curtain-wall-types', 'toughened-vs-laminated-glass'],
   },
 
   'frameless-glass-partitions': {
@@ -159,12 +163,16 @@ export const serviceContent = {
     faqs: [
       ['What thickness is frameless shower glass?', 'Frameless enclosures commonly use 8 mm or 10 mm toughened glass. We confirm the right thickness for your layout after measuring.'],
       ['Is shower glass safety glass?', 'Yes. Shower glass should be toughened safety glass, which breaks into small blunt pieces instead of sharp shards.'],
-      ['Frameless or semi-framed: which is better?', 'Frameless looks cleaner and is easier to wipe down. Semi-framed is a practical choice for apartments and rentals. The comparison table above shows the main differences.'],
-      ['How do I remove hard water marks from shower glass?', 'Use a squeegee after each shower and clean weekly with a mild, non-abrasive glass cleaner or diluted white vinegar. Avoid scouring pads that scratch the glass.'],
+      ['Frameless or semi-framed: which is better?', 'Frameless looks cleaner and is easier to wipe down. Semi-framed is a practical choice for apartments and rentals. See our frameless vs framed shower guide for a full comparison.'],
+      ['What is the difference between a shower screen and a shower enclosure?', 'A screen is one or two fixed panels with an open entry. An enclosure surrounds the shower and closes with a door, so it holds in more water and steam.'],
+      ['Which shower glass is best for a small bathroom?', 'Clear glass keeps the room looking open. A sliding door or a fixed screen avoids a door swinging into the toilet or basin.'],
+      ['Do glass shower enclosures leak?', 'Small gaps around a door are normal and are closed with clear seals. Accurate measurement, good alignment and a floor that falls to the drain keep the water inside.'],
+      ['When should the shower glass be measured?', 'After the wall and floor tiles are finished. Toughened glass cannot be cut later, so it has to be made to the final sizes.'],
+      ['How do I remove hard water marks from shower glass?', 'Use a squeegee after each shower and clean weekly with a mild, non-abrasive glass cleaner or diluted white vinegar. Keep vinegar off marble and natural stone, and avoid scouring pads that scratch the glass.'],
       ['How much does a shower enclosure cost in Dubai?', COST_ANSWER],
     ],
     related: ['frameless-glass-partitions', 'skylights-glass-roofs', 'aluminium-windows'],
-    guides: ['toughened-vs-laminated-glass'],
+    guides: ['frameless-vs-framed-shower', 'toughened-vs-laminated-glass'],
   },
 
   'skylights-glass-roofs': {
@@ -328,10 +336,41 @@ export const serviceContent = {
   'glass-canopies': {
     seoTitle: 'Glass Canopy Dubai | Entrance & Walkway | Eco Glass',
     metaDescription:
-      'Glass canopies over villa entrances, office doors, walkways and terraces in Dubai, with brackets and frames made in our Al Quoz workshop. Free site visit.',
+      'Glass canopies for villa entrances, office doors, walkways and terraces in Dubai. Compare cantilever, tie-rod and framed types. Free site visit and quote.',
     answer:
-      'Eco Glass, the glass division of Eco Pergola in Dubai, designs and installs glass canopies over villa and office entrances, walkways and terraces, with metal brackets and frames made in our Al Quoz workshop.',
-    faqs: [['How much does a glass canopy cost in Dubai?', COST_ANSWER]],
+      'Eco Glass, the glass division of Eco Pergola in Dubai, designs and installs glass canopies over villa and office entrances, walkways and terraces, with metal brackets and frames made in our Al Quoz workshop. A canopy normally needs laminated safety glass, a slight fall for drainage and fixings designed for wind, and we check the wall on a free site visit first.',
+    compare: {
+      title: 'Cantilever vs tie-rod vs framed glass canopies',
+      intro: 'The main difference is how the weight of the glass and the push and pull of the wind get back to the building.',
+      head: ['', 'Cantilever canopy', 'Tie-rod canopy', 'Framed canopy on posts'],
+      rows: [
+        ['How it is held', 'Brackets or a wall channel at the back edge only', 'Fixings at the wall plus rods running up to the wall above', 'A metal frame carries the glass, with posts to the ground'],
+        ['Look', 'Cleanest, glass appears to float', 'Light, with visible rods', 'More solid, the frame becomes part of the design'],
+        ['What the wall must do', 'Resist strong bending at the fixing line', 'Take fixings at two levels', 'Less work, because the posts share the load'],
+        ['Good for', 'Compact shelter over a single door', 'Villa and office entrances', 'Walkways, terraces and wider areas'],
+        ['Check first', 'Wall strength and how far it projects', 'Clear wall space above the door', 'Post positions and foundations'],
+      ],
+    },
+    guide: {
+      title: 'What to check before ordering a glass canopy',
+      items: [
+        ['Start with the wall', 'Solid concrete takes fixings very differently from hollow blockwork or a clad wall. The structure behind the finish often decides which type of canopy is possible.'],
+        ['Use glass that stays up if it breaks', 'Glass above people should be laminated, so a cracked pane is held by its interlayer. Bolted canopies usually use laminated toughened glass, because the areas around the holes are highly stressed. See our toughened vs laminated glass guide.'],
+        ['Design for wind from below', 'Wind can lift a canopy as well as press down on it. Brackets, rods and anchors must work in both directions.'],
+        ['Decide where the water goes', 'A small fall stops water and dust from sitting on the glass. Plan whether it drains to a gutter at the wall or off the front edge, away from the doorway.'],
+        ['Be realistic about shade', 'Clear glass shelters you from rain but gives little shade. Tinted, frosted, printed or solar control glass softens the sun. If deep shade is the main aim, a louvred pergola from our main company Eco Pergola may suit you better.'],
+        ['Plan the cleaning', 'Dust shows on overhead glass. Think about how the top will be reached safely before you fix the size and height.'],
+      ],
+    },
+    faqs: [
+      ['What type of glass is used for a canopy?', 'Normally laminated safety glass, often made from toughened panes. If a pane breaks, the interlayer holds the pieces together instead of letting them fall on people below.'],
+      ['How thick should canopy glass be?', 'There is no single thickness. It depends on the panel size, the projection, the supports and the wind load, so it should be worked out for each canopy and shown on the shop drawings.'],
+      ['Does a glass canopy give shade?', 'Clear glass gives very little. Tinted, frosted, printed or solar control glass reduces glare and heat, but a solid or louvred roof gives deeper shade.'],
+      ['Which is better, a glass or a polycarbonate canopy?', 'Glass stays clearer, resists scratches and looks more permanent. Polycarbonate is much lighter and hard to break, but it scratches more easily and can discolour with years of sun. For a main entrance, most people prefer the look of glass.'],
+      ['Do I need approval for a canopy in Dubai?', 'Changes to the outside of a villa or building often need approval from the community developer or the relevant authority. Check before work starts. We can advise on the drawings you will need.'],
+      ['How do you clean a glass canopy?', 'Rinse off loose dust first, then use a soft cloth or squeegee with a mild glass cleaner. Never stand or lean on a canopy that was not designed for it.'],
+      ['How much does a glass canopy cost in Dubai?', COST_ANSWER],
+    ],
     related: ['skylights-glass-roofs', 'spider-glass-systems', 'glass-rooms'],
     guides: ['toughened-vs-laminated-glass'],
   },
@@ -339,10 +378,41 @@ export const serviceContent = {
   'spider-glass-systems': {
     seoTitle: 'Spider Glazing Dubai | Point-Fixed Glass | Eco Glass',
     metaDescription:
-      'Spider fitting glass walls held by stainless steel point fixings for lobbies, showroom fronts and double-height spaces in Dubai. Engineered in-house.',
+      'Spider glazing for lobbies, showroom fronts and double-height walls in Dubai. Compare steel, glass fin and cable supports, glass types, sealing and care.',
     answer:
-      'Eco Glass, part of Eco Pergola in Al Quoz, engineers and installs spider (point-fixed) glazing, where stainless steel fittings hold glass panels at their corners so a lobby, showroom front or double-height wall reads as one clear surface.',
-    faqs: [['How much does spider glazing cost in Dubai?', COST_ANSWER]],
+      'Eco Glass, part of Eco Pergola in Al Quoz, engineers and installs spider (point-fixed) glazing in Dubai, where stainless steel fittings hold glass panels near their corners so a lobby, showroom front or double-height wall reads as one clear surface. The fittings pass the load to steel, glass fins or tensioned cables behind the glass, and silicone joints keep the weather out.',
+    compare: {
+      title: 'What holds up a spider glass wall?',
+      intro: 'The spider fittings are only the connection. The structure behind them carries the wind and the weight, and it changes how the wall looks from inside.',
+      head: ['', 'Steel posts or trusses', 'Glass fins', 'Cables or tension rods'],
+      rows: [
+        ['How it works', 'Steel members stand behind the glass and carry the fittings', 'Vertical glass blades stiffen the wall at the joints', 'Tensioned stainless steel lines hold the fittings in place'],
+        ['Look from inside', 'Visible steel, can be a feature', 'Very transparent, glass on glass', 'Very light, thin lines only'],
+        ['Demand on the building', 'Moderate', 'Fins need secure support at the top, bottom or both', 'High, the building must resist the cable tension'],
+        ['Good for', 'Showroom fronts and most feature walls', 'Lobbies where clarity matters most', 'Tall atriums designed for it from the start'],
+      ],
+    },
+    guide: {
+      title: 'Planning a spider glass wall in Dubai',
+      items: [
+        ['Fix the support structure early', 'Steel, fins and cables all load the building differently. Choose the support while the slab edges and beams can still be coordinated.'],
+        ['Get the holes right the first time', 'Most spider systems bolt through holes drilled before the glass is toughened. The glass cannot be cut or drilled afterwards, so accurate site measurement and approved shop drawings come first.'],
+        ['Ask about heat soak testing', 'Toughened glass can, very rarely, break because of a tiny impurity. A heat soak test weeds out most of the panes at risk, which matters on a wall that is hard to reach.'],
+        ['Deal with the sun', 'A large clear wall facing west will heat the space behind it. Solar control coatings, insulated units made for point fixing, or shading should be part of the design.'],
+        ['Allow for movement', 'Buildings move and glass expands. Swivel fittings and flexible silicone joints let panels move slightly without stressing the glass.'],
+        ['Think about replacement', 'Ask how one panel would be reached and changed, and keep a record of the glass sizes and specification.'],
+      ],
+    },
+    faqs: [
+      ['What is spider glazing?', 'A frameless glass wall in which stainless steel fittings with two, three or four arms hold the panels near their corners. It is also called point-fixed or bolted glazing.'],
+      ['What is the difference between spider glazing and a curtain wall?', 'A curtain wall holds glass along its edges in an aluminium grid. Spider glazing holds it at points, so there is no grid in the view. Curtain walls suit whole elevations; spider glazing suits lobbies, entrances and feature walls.'],
+      ['What glass is used in spider glazing?', 'Toughened glass, usually heat soak tested, and often laminated toughened glass where people are below or a fall is possible. The thickness is calculated for the panel size and wind load.'],
+      ['Can spider glazing be double glazed?', 'Yes. Insulated units can be made for point fixing. They need special edge and hole details, so this should be decided at the design stage.'],
+      ['Is spider glazing waterproof?', 'The joints between panels are sealed with weather silicone, which keeps rain and dust out when it is applied properly. The seals should be inspected from time to time and renewed when they age.'],
+      ['Does spider glazing need maintenance?', 'Yes, but not much: regular cleaning, plus periodic checks of the silicone joints, the bolts and the stainless steel. Near the sea, rinse the fittings more often to remove salt.'],
+      ['How much does spider glazing cost in Dubai?', COST_ANSWER],
+    ],
     related: ['glass-facades-curtain-walls', 'glass-canopies', 'sliding-bifold-pivot-doors'],
+    guides: ['curtain-wall-types', 'toughened-vs-laminated-glass'],
   },
 };
